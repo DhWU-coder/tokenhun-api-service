@@ -1,0 +1,35 @@
+# TokenHub API 服务配置示例。
+server:
+  # Web 管理界面始终只允许本机访问；模型 API 可按需监听所有网卡。
+  host: 127.0.0.1
+  port: 1219
+  # 可选公网或反向代理根地址；启动命令会据此打印外部三协议入口。
+  public_base_url:
+
+api:
+  # 对外模型 API 的唯一访问 Key；也可用 TOKENHUB_API_SERVICE_KEY 覆盖。
+  local_api_key:
+
+tokenhub:
+  default_model:
+  timeout_seconds: 120
+  stream_idle_timeout_seconds: 300
+  model_refresh_interval_seconds: 900
+  model_request_defaults: {}
+
+upstreams:
+  # 上游元数据、API Key 与模型状态的私有目录。
+  store_path: .tokenhub
+
+concurrency:
+  global_max:
+  queue_timeout_seconds: 600
+
+usage:
+  enabled: true
+  path: .tokenhub-usage/usage.jsonl
+  source: tokenhub-api-service
+  channel: TokenHub API Service
+  provider: tokenhub
+  auth: api-key
+  api_surface: multi-protocol

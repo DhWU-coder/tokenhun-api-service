@@ -1,0 +1,2399 @@
+/* 全局变量定义控制台的中性色、强调色和尺寸。 */
+:root {
+  --page-text: #182033;
+  --page-muted: #687489;
+  --page-title: #0a1020;
+  --page-bg: #eef3fb;
+  --page-gradient-start: rgba(248, 251, 255, 0.94);
+  --page-gradient-end: rgba(226, 233, 244, 0.96);
+  --grid-line: rgba(79, 140, 255, 0.14);
+  --sidebar-bg: #f8fbff;
+  --sidebar-text: #182033;
+  --sidebar-muted: #687489;
+  --brand-bg: #4f8cff;
+  --brand-text: #f8fbff;
+  --nav-text: #526176;
+  --nav-active-bg: rgba(79, 140, 255, 0.14);
+  --nav-active-text: #0a1020;
+  --input-bg: #f8fbff;
+  --input-text: #182033;
+  --input-border: #cbd6e8;
+  --sidebar-input-bg: #eef5ff;
+  --sidebar-input-border: #c4d4ee;
+  --panel-bg: rgba(248, 251, 255, 0.92);
+  --panel-border: #cbd8ec;
+  --panel-divider: #d9e2f0;
+  --chat-bg: #f3f7fc;
+  --message-bg: #ffffff;
+  --message-border: #d7e1f1;
+  --message-role: #63718a;
+  --user-message-bg: #eef5ff;
+  --user-message-border: #9dbfff;
+  --icon-bg: #edf3fb;
+  --pill-bg: #e9f0fa;
+  --pill-text: #526176;
+  --primary-bg: #4f8cff;
+  --primary-text: #ffffff;
+  --secondary-bg: #f3f7fd;
+  --secondary-text: #243149;
+  --secondary-border: #ccd8eb;
+  --danger-bg: #fff0ed;
+  --danger-text: #9a2f25;
+  --table-border: #dce5f1;
+  --table-head: #647087;
+  --status-ok-bg: #e9f5ff;
+  --status-ok-text: #245fcb;
+  --status-fail-bg: #fff0ed;
+  --status-fail-text: #a93a2f;
+  --error-bg: #fff0ed;
+  --error-text: #8b2b24;
+  --token-input: #24c6dc;
+  --token-output: #7aa7ff;
+  --token-reasoning: #b26cff;
+  --token-cached: #e9b85d;
+  color: var(--page-text);
+  background: var(--page-bg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* 深色主题只覆盖变量，布局和组件结构保持同一套。 */
+:root[data-theme="dark"] {
+  --page-text: #e8eefc;
+  --page-muted: #94a3bd;
+  --page-title: #f7faff;
+  --page-bg: #050912;
+  --page-gradient-start: rgba(9, 15, 28, 0.98);
+  --page-gradient-end: rgba(4, 7, 13, 0.99);
+  --grid-line: rgba(79, 140, 255, 0.13);
+  --sidebar-bg: #080d16;
+  --sidebar-text: #eef5ff;
+  --sidebar-muted: #7d8aa2;
+  --brand-bg: #4f8cff;
+  --brand-text: #f8fbff;
+  --nav-text: #94a3bd;
+  --nav-active-bg: rgba(79, 140, 255, 0.18);
+  --nav-active-text: #f1f6ff;
+  --input-bg: #0a111f;
+  --input-text: #e8eefc;
+  --input-border: #223149;
+  --sidebar-input-bg: #070c15;
+  --sidebar-input-border: #1e2a3f;
+  --panel-bg: rgba(11, 18, 32, 0.9);
+  --panel-border: #24334d;
+  --panel-divider: #1f2c43;
+  --chat-bg: rgba(8, 14, 25, 0.88);
+  --message-bg: #0f1829;
+  --message-border: #253652;
+  --message-role: #92a3bd;
+  --user-message-bg: #101f3a;
+  --user-message-border: #3d73d8;
+  --icon-bg: #121c30;
+  --pill-bg: #121c30;
+  --pill-text: #bac7dc;
+  --primary-bg: #4f8cff;
+  --primary-text: #f8fbff;
+  --secondary-bg: #111b2e;
+  --secondary-text: #d9e5f8;
+  --secondary-border: #2a3b59;
+  --danger-bg: #331920;
+  --danger-text: #ffb4aa;
+  --table-border: #1f2c43;
+  --table-head: #95a6c0;
+  --status-ok-bg: #122542;
+  --status-ok-text: #8ab6ff;
+  --status-fail-bg: #391a23;
+  --status-fail-text: #ffaca2;
+  --error-bg: #361a22;
+  --error-text: #ffc6bd;
+  --token-input: #22d3ee;
+  --token-output: #7aa7ff;
+  --token-reasoning: #b26cff;
+  --token-cached: #f2c66d;
+}
+
+/* 所有元素使用 border-box，避免控件宽度因为 padding 产生横向溢出。 */
+* {
+  box-sizing: border-box;
+}
+
+/* 页面主体占满视口，给应用提供稳定高度。 */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(180deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(180deg, var(--page-gradient-start), var(--page-gradient-end)),
+    var(--page-bg);
+  background-size: 40px 40px, 40px 40px, auto, auto;
+}
+
+/* 主布局使用左侧导航加右侧工作区，适合本地工具反复操作。 */
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* 侧边栏承载导航和访问密钥，背景使用深色提高工作区对比。 */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px 18px;
+  border-right: 1px solid var(--panel-border);
+  color: var(--sidebar-text);
+  background: var(--sidebar-bg);
+}
+
+/* 品牌区只展示工具身份和监听地址。 */
+.brand-block {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 字母标识提供一个轻量视觉锚点。 */
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--brand-text);
+  background: var(--brand-bg);
+  border-radius: 8px;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--brand-bg) 38%, transparent);
+  font-weight: 800;
+}
+
+/* 标题保持紧凑，避免工具界面像营销页。 */
+.brand-block h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+/* 副标题展示本地端口。 */
+.brand-block p {
+  margin: 4px 0 0;
+  color: var(--sidebar-muted);
+  font-size: 13px;
+}
+
+/* 左侧只展示一个中文运行摘要，降低技术噪声。 */
+.runtime-summary {
+  display: grid;
+  gap: 5px;
+  padding: 11px 12px;
+  border: 1px solid var(--sidebar-input-border);
+  border-radius: 8px;
+  background: var(--sidebar-input-bg);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 0 20px color-mix(in srgb, var(--primary-bg) 9%, transparent);
+}
+
+/* 摘要标签保持弱化，让真正状态值更醒目。 */
+.runtime-summary-label {
+  color: var(--sidebar-muted);
+  font-size: 12px;
+}
+
+/* 中文状态值使用明确字重，便于快速扫视。 */
+.runtime-summary strong {
+  color: var(--sidebar-text);
+  font-size: 17px;
+  line-height: 1.15;
+}
+
+/* 状态说明补充下一步动作，不再暴露 认证/命令行 等英文缩写。 */
+.runtime-summary small {
+  color: var(--sidebar-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* 异常状态用细微暖色边界提示，不抢占主工作区注意力。 */
+.runtime-summary.attention {
+  border-color: color-mix(in srgb, var(--danger-bg) 42%, var(--sidebar-input-border));
+}
+
+/* 正常状态用主色微光，让状态卡和科技风主视觉保持一致。 */
+.runtime-summary.ok {
+  border-color: color-mix(in srgb, var(--primary-bg) 46%, var(--sidebar-input-border));
+}
+
+/* 主题按钮放在品牌区右侧，只用图标表达当前可执行动作。 */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-left: auto;
+  border: 1px solid var(--sidebar-input-border);
+  border-radius: 8px;
+  color: var(--sidebar-text);
+  background: var(--sidebar-input-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+}
+
+/* 导航使用按钮加图标，保证可点击区域明确。 */
+.nav-tabs {
+  display: grid;
+  gap: 8px;
+}
+
+/* 导航按钮保持统一高度，避免激活态造成布局跳动。 */
+.nav-tabs button,
+.primary-button,
+.secondary-button,
+.danger-button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 侧边导航默认态低调，激活态突出当前工作区。 */
+.nav-tabs button {
+  position: relative;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  color: var(--nav-text);
+  background: transparent;
+}
+
+/* 当前导航项使用浅色背景，不依赖单一颜色区分。 */
+.nav-tabs button.active {
+  color: var(--nav-active-text);
+  background: var(--nav-active-bg);
+  box-shadow: inset 3px 0 0 var(--primary-bg), 0 0 18px color-mix(in srgb, var(--primary-bg) 16%, transparent);
+}
+
+/* API key 输入在侧栏底部附近保持可访问。 */
+.api-key-field {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* 字段标签用图标辅助识别。 */
+.api-key-field span,
+.config-grid span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  color: inherit;
+}
+
+/* 配置编辑态在原网格中展开，不通过浏览器原生弹窗打断操作。 */
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.config-editor-grid {
+  align-content: start;
+}
+
+.config-editor-grid label {
+  min-width: 0;
+}
+
+.config-editor-grid small {
+  color: var(--page-muted);
+  font-size: 12px;
+}
+
+.config-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  align-self: end;
+  min-height: 42px;
+}
+
+.config-checkbox input {
+  width: auto;
+}
+
+.config-editor-error {
+  margin: 16px 18px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--error-bg);
+}
+
+.config-save-note {
+  margin: 16px 18px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--status-ok-text);
+  background: var(--status-ok-bg);
+}
+
+/* 输入控件统一视觉语言。 */
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--input-text);
+  background: var(--input-bg);
+  font: inherit;
+}
+
+/* 侧栏输入与深色背景协调。 */
+.api-key-field input {
+  border-color: var(--sidebar-input-border);
+  color: var(--sidebar-text);
+  background: var(--sidebar-input-bg);
+}
+
+/* 右侧工作区使用充足边距，承载三个主要页面。 */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+}
+
+/* 顶部错误提示占据独立区域，避免遮挡内容。 */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+
+/* 错误提示使用暖色，但不污染整体配色。 */
+.banner.error {
+  color: var(--error-text);
+  background: var(--error-bg);
+}
+
+/* 聊天布局占满剩余高度，输入框固定在底部。 */
+.chat-layout,
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 48px);
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+  box-shadow:
+    0 18px 60px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* 工具栏放置标题、状态和操作控件。 */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--panel-divider);
+  background: color-mix(in srgb, var(--panel-bg) 88%, transparent);
+}
+
+/* 标题大小适配工具区域，不使用 hero 级字号。 */
+.toolbar h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+/* 状态文字保持次级。 */
+.toolbar p {
+  margin: 4px 0 0;
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+/* 上游工具栏按钮使用一致尺寸和留白，避免连续操作入口挤在一起。 */
+.upstream-toolbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.upstream-toolbar-button {
+  min-height: 42px;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+/* 看板内容用紧凑网格承载指标和趋势，避免占用聊天区域的心智空间。 */
+.dashboard-content {
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+  overflow: auto;
+}
+
+/* 关键指标是重复信息卡，固定高度防止数字变化造成跳动。 */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* 指标卡只展示一个主数字和一个短标签，保持高密度扫描。 */
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 92px;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--chat-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* 指标图标提供类型锚点，不使用额外说明文字。 */
+.metric-icon {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--primary-text);
+  background: var(--primary-bg);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--primary-bg) 32%, transparent);
+}
+
+/* 指标标签保持次级，主数字保持醒目。 */
+.metric-card p {
+  margin: 0 0 4px;
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+/* 指标数字限制字号，避免大 token 数压迫布局。 */
+.metric-card strong {
+  color: var(--page-title);
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+/* 看板中段分为 token 结构和趋势，两块等宽便于比较。 */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 18px;
+}
+
+/* 看板分区使用轻边界，不做浮动卡片效果。 */
+.dashboard-section {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+/* 分区标题行同时承载摘要数字。 */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--panel-divider);
+  padding-bottom: 10px;
+}
+
+/* 分区标题不使用大字号，保持工具台层级。 */
+.section-heading h3 {
+  margin: 0;
+  color: var(--page-title);
+  font-size: 16px;
+}
+
+/* 分区摘要作为弱信息展示。 */
+.section-heading span {
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+/* Token 拆分列表保持稳定行距。 */
+.token-breakdown {
+  display: grid;
+  gap: 12px;
+}
+
+/* 每个 token 类型是一行标签加进度条。 */
+.token-row {
+  display: grid;
+  gap: 7px;
+}
+
+/* token 行头左右展示名称和数值。 */
+.token-row-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+/* token 数值在行内加粗，减少用户寻找成本。 */
+.token-row-head strong {
+  color: var(--page-title);
+}
+
+/* 进度条轨道使用固定高度，避免百分比变化影响布局。 */
+.token-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* 进度条填充宽度由 React 计算。 */
+.token-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/* 各 token 类型使用不同功能色。 */
+.token-fill.input {
+  background: var(--token-input);
+}
+
+.token-fill.output {
+  background: var(--token-output);
+}
+
+.token-fill.reasoning {
+  background: var(--token-reasoning);
+}
+
+.token-fill.cached {
+  background: var(--token-cached);
+}
+
+/* 趋势图使用纯 CSS 小柱，避免引入图表库增加体积。 */
+.trend-chart {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  height: 170px;
+  min-width: 0;
+  padding: 12px 4px 0;
+  border-bottom: 1px solid var(--panel-divider);
+}
+
+/* 单个趋势柱用 token 数控制高度。 */
+.trend-bar {
+  flex: 1;
+  min-width: 6px;
+  max-width: 28px;
+  border-radius: 6px 6px 0 0;
+  background: var(--primary-bg);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--primary-bg) 34%, transparent);
+}
+
+/* 失败请求在趋势图中用错误色标记。 */
+.trend-bar.failed {
+  background: var(--status-fail-text);
+}
+
+/* 无数据时趋势区域保持高度，避免页面跳动。 */
+.trend-empty {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+/* 健康摘要用横向条收尾，补充指标之外的运行状态。 */
+.health-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--panel-divider);
+  padding-top: 14px;
+}
+
+/* 摘要条目保持胶囊形态，适合扫描状态。 */
+.health-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  color: var(--pill-text);
+  background: var(--pill-bg);
+  font-size: 13px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+/* 摘要数值比标签更醒目。 */
+.health-strip strong {
+  color: var(--page-title);
+}
+
+/* API Service 用量中心采用更接近 provider-usage 的开放式报表布局。 */
+.usage-dashboard {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* 顶栏强调页面身份和刷新动作，不再把整页包进厚重卡片。 */
+.usage-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.usage-topbar h2 {
+  margin: 0;
+  color: var(--page-title);
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.usage-topbar p {
+  margin: 7px 0 0;
+  color: var(--page-muted);
+  font-size: 14px;
+}
+
+/* 范围筛选条使用低调面板，贴近图二的工具条密度。 */
+.usage-filterbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.range-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.range-segments button {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--secondary-border);
+  border-radius: 7px;
+  color: var(--secondary-text);
+  background: var(--secondary-bg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.range-segments button.active {
+  border-color: var(--primary-bg);
+  color: var(--primary-text);
+  background: var(--primary-bg);
+}
+
+.recent-days-field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+.recent-days-field input {
+  width: 92px;
+}
+
+.usage-range-note {
+  margin-left: auto;
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+/* KPI 栅格使用紧凑数字卡，信息密度高于旧版大图标卡。 */
+.usage-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.usage-metric {
+  display: flex;
+  min-width: 0;
+  min-height: 104px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.usage-metric span,
+.usage-metric small {
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+.usage-metric strong {
+  display: block;
+  max-width: 100%;
+  margin-top: 9px;
+  overflow: hidden;
+  color: var(--page-title);
+  font-size: 25px;
+  line-height: 1.05;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.usage-metric small {
+  display: block;
+  margin-top: 8px;
+}
+
+.usage-metric-icon {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--primary-text) !important;
+  background: var(--primary-bg);
+}
+
+/* 主区域让时间分布占据视觉重心，右侧放密集分布榜单。 */
+.usage-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.8fr);
+  gap: 16px;
+}
+
+.usage-side-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.usage-panel {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.usage-panel-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.usage-panel-heading h3 {
+  margin: 0;
+  color: var(--page-title);
+  font-size: 17px;
+}
+
+.usage-panel-heading span {
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+.timeline-panel {
+  min-height: 430px;
+}
+
+.timeline-chart {
+  display: flex;
+  height: 335px;
+  flex-direction: column;
+  padding: 22px 8px 0 34px;
+}
+
+.timeline-plot {
+  display: grid;
+  flex: 1;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(18px, 1fr);
+  gap: 8px;
+  align-items: end;
+  min-height: 0;
+  border-left: 1px solid var(--table-border);
+  border-bottom: 1px solid var(--table-border);
+}
+
+.timeline-bar {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  align-items: end;
+  justify-content: center;
+}
+
+.timeline-stack-anchor {
+  position: relative;
+  width: min(100%, 90px);
+  min-height: 0;
+}
+
+.timeline-stack {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 7px 7px 2px 2px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--primary-bg) 28%, transparent);
+}
+
+.timeline-segment {
+  display: block;
+  min-height: 0;
+}
+
+.timeline-segment.input {
+  background: var(--primary-bg);
+}
+
+.timeline-segment.output {
+  background: #35d0a0;
+}
+
+.timeline-tooltip {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  display: grid;
+  min-width: 180px;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--table-border) 80%, white 8%);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--panel-bg) 92%, black 8%);
+  box-shadow: 0 16px 34px rgb(0 0 0 / 34%);
+  color: var(--page-title);
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  white-space: nowrap;
+}
+
+.timeline-tooltip strong {
+  font-size: 13px;
+}
+
+.timeline-tooltip span {
+  color: var(--page-muted);
+}
+
+.timeline-bar:hover .timeline-tooltip,
+.timeline-bar:focus .timeline-tooltip,
+.timeline-bar:focus-within .timeline-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.timeline-axis {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(18px, 1fr);
+  gap: 8px;
+  padding: 8px 0 0 1px;
+  margin-left: 0;
+}
+
+.timeline-axis small {
+  display: block;
+  overflow: hidden;
+  color: var(--page-muted);
+  font-size: 11px;
+  text-align: center;
+  text-overflow: ellipsis;
+  transform: rotate(-18deg);
+  transform-origin: top center;
+  white-space: nowrap;
+}
+
+.usage-empty {
+  display: grid;
+  min-height: 120px;
+  place-items: center;
+  color: var(--page-muted);
+  font-size: 14px;
+}
+
+.usage-empty.compact {
+  min-height: 56px;
+}
+
+.distribution-list,
+.insight-list {
+  display: grid;
+  gap: 12px;
+}
+
+.distribution-row {
+  display: grid;
+  gap: 7px;
+}
+
+.distribution-label,
+.insight-row {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.distribution-label strong,
+.insight-row strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--page-title);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.distribution-label span,
+.insight-row span,
+.insight-row small {
+  color: var(--page-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.distribution-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--pill-bg);
+}
+
+.distribution-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary-bg);
+}
+
+.usage-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.insight-row {
+  min-height: 42px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--panel-divider);
+}
+
+.insight-row div {
+  min-width: 0;
+}
+
+.insight-row span {
+  display: block;
+  margin-top: 4px;
+}
+
+.usage-status-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.usage-status-grid span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+.usage-status-grid strong {
+  overflow: hidden;
+  color: var(--page-title);
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 工具栏右侧控件保持可换行。 */
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* 聊天页的快速模式开关和模型控件保持同一工具栏密度。 */
+.compact-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  color: var(--input-text);
+  background: var(--input-bg);
+  cursor: pointer;
+}
+
+/* 工具栏复选框使用原生尺寸，避免撑高控件。 */
+.compact-toggle input {
+  width: auto;
+  margin: 0;
+}
+
+/* 快速模式标签带图标，和其他工具按钮保持一致。 */
+.compact-toggle span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* 聊天流区域滚动显示消息。 */
+.chat-stream {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  padding: 18px;
+  background: var(--chat-bg);
+}
+
+/* 空态保持克制，不做落地页式介绍。 */
+.empty-state {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 260px;
+  color: var(--page-muted);
+  text-align: center;
+}
+
+/* 空态标题控制在面板字号。 */
+.empty-state h3 {
+  margin: 0;
+  color: var(--page-title);
+  font-size: 18px;
+}
+
+/* 空态说明保持短句。 */
+.empty-state p {
+  margin: 0;
+}
+
+/* 消息气泡使用最大宽度，保证长文本可读。 */
+.message {
+  position: relative;
+  width: min(820px, 100%);
+  padding: 14px 44px 14px 14px;
+  border: 1px solid var(--message-border);
+  border-radius: 8px;
+  background: var(--message-bg);
+}
+
+/* 用户消息右对齐并使用蓝色系强调。 */
+.message.user {
+  align-self: flex-end;
+  border-color: var(--user-message-border);
+  background: var(--user-message-bg);
+}
+
+/* 助手消息左对齐，保持阅读区域稳定。 */
+.message.assistant {
+  align-self: flex-start;
+}
+
+/* 消息角色标签提供快速扫描锚点。 */
+.message-role {
+  margin-bottom: 6px;
+  color: var(--message-role);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 消息正文保留换行和长词断行。 */
+.message p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+/* 消息正文容器统一管理段落和代码块间距。 */
+.message-content {
+  display: grid;
+  gap: 10px;
+}
+
+/* 代码块使用深色背景，便于和自然语言区分。 */
+.code-block {
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--sidebar-bg);
+}
+
+/* 代码块头部展示语言和复制动作。 */
+.code-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--sidebar-input-border);
+  color: var(--sidebar-muted);
+  font-size: 12px;
+}
+
+/* 代码内容保留空白并允许横向滚动。 */
+.code-block pre {
+  margin: 0;
+  overflow: auto;
+  padding: 12px;
+}
+
+/* code 使用等宽字体，保持代码可读。 */
+.code-block code {
+  color: var(--sidebar-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+/* 图标按钮用于复制等局部操作。 */
+.icon-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  color: var(--message-role);
+  background: var(--icon-bg);
+}
+
+/* 内联图标按钮用于代码块头部，不能使用消息右上角绝对定位。 */
+.icon-button.inline {
+  position: static;
+  width: 28px;
+  height: 28px;
+}
+
+/* 输入区域固定在聊天面板底部。 */
+.composer {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid var(--panel-divider);
+  background: var(--panel-bg);
+}
+
+/* 文本输入高度固定，避免输入过程中布局跳动。 */
+.composer textarea {
+  min-height: 92px;
+  max-height: 180px;
+  resize: vertical;
+}
+
+/* 可搜索模型选择器以输入框为锚点，下拉覆盖聊天区而不挤压输入布局。 */
+.model-combobox {
+  position: relative;
+}
+
+/* 模型结果向上展开，避免靠近窗口底部时被截断。 */
+.model-combobox-list {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  display: grid;
+  max-height: 260px;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+}
+
+/* 模型选项保持左对齐，并为键盘高亮提供清晰反馈。 */
+.model-combobox-list button {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  color: var(--input-text);
+  background: transparent;
+}
+
+.model-combobox-list button:hover,
+.model-combobox-list button.highlighted {
+  background: var(--nav-active-bg);
+}
+
+/* 无匹配结果在下拉内部直接反馈。 */
+.model-combobox-empty {
+  padding: 10px;
+  color: var(--page-muted);
+  text-align: center;
+}
+
+/* 输入区操作行在窄屏可换行。 */
+.composer-actions,
+.save-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  align-items: center;
+}
+
+/* usage 显示做成紧凑状态胶囊。 */
+.usage-pill,
+.saved-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--pill-text);
+  background: var(--pill-bg);
+  font-size: 13px;
+}
+
+/* 主按钮使用电蓝色，强化科技控制台感。 */
+.primary-button {
+  min-height: 38px;
+  padding: 0 14px;
+  color: var(--primary-text);
+  background: var(--primary-bg);
+  font-weight: 700;
+}
+
+/* 次按钮保持安静，适合刷新和重试。 */
+.secondary-button {
+  min-height: 38px;
+  padding: 0 14px;
+  color: var(--secondary-text);
+  background: var(--secondary-bg);
+  border: 1px solid var(--secondary-border);
+}
+
+/* 危险按钮用于停止流式请求。 */
+.danger-button {
+  min-height: 38px;
+  padding: 0 14px;
+  color: var(--danger-text);
+  background: var(--danger-bg);
+}
+
+/* 禁用按钮显示不可操作状态。 */
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* 表格外层负责横向滚动，移动端不挤压列。 */
+.table-wrap {
+  overflow: auto;
+  padding: 8px 18px 18px;
+}
+
+/* 日志筛选区提供文本搜索和状态过滤。 */
+.log-controls {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 180px 180px;
+  gap: 10px;
+  padding: 14px 18px 6px;
+  border-bottom: 1px solid var(--panel-divider);
+}
+
+/* 加载数量将说明和选择器收在同一控件内，避免占用额外纵向空间。 */
+.log-limit-field {
+  display: grid;
+  grid-template-columns: auto minmax(96px, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+/* 虚拟日志表格自身承担横纵滚动，全部历史也只渲染可见行。 */
+.virtual-log-table {
+  height: min(608px, calc(100vh - 330px));
+  min-height: 320px;
+  margin: 8px 18px 18px;
+  overflow: auto;
+  border: 1px solid var(--table-border);
+  border-radius: 10px;
+}
+
+/* 表头和数据行共用列宽，保持滚动前后严格对齐。 */
+.virtual-log-grid {
+  display: grid;
+  grid-template-columns: 120px 220px 180px 80px 100px repeat(4, 80px) minmax(220px, 1fr);
+  align-items: center;
+  min-width: 1260px;
+}
+
+/* 表头固定在滚动容器顶部。 */
+.virtual-log-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 48px;
+  color: var(--table-head);
+  background: var(--panel-bg);
+  border-bottom: 1px solid var(--table-border);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.virtual-log-header > div,
+.virtual-log-main > div {
+  min-width: 0;
+  padding: 0 10px;
+}
+
+/* 占位层只提供完整滚动高度，真实行使用绝对定位覆盖在对应位置。 */
+.virtual-log-spacer {
+  position: relative;
+  min-width: 1260px;
+}
+
+.virtual-log-item {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--table-border);
+}
+
+/* 主日志行固定为 48px，使虚拟窗口可以常数时间定位。 */
+.virtual-log-main {
+  height: 48px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.virtual-log-main:hover {
+  background: color-mix(in srgb, var(--primary-bg) 8%, transparent);
+}
+
+/* 展开详情占用算法约定的 88px，并允许长错误自动换行。 */
+.virtual-log-item .log-detail {
+  height: 88px;
+  padding: 10px;
+  background: color-mix(in srgb, var(--panel-bg) 72%, var(--primary-bg) 8%);
+}
+
+/* 日志表格用于高密度扫描请求元数据。 */
+table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+}
+
+/* 表格单元格使用细边界和紧凑行高。 */
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--table-border);
+  text-align: left;
+  font-size: 14px;
+}
+
+/* 表头颜色更浅，突出数据行。 */
+th {
+  color: var(--table-head);
+  font-weight: 700;
+}
+
+/* 状态码使用色块辅助识别成功与失败。 */
+.status-ok,
+.status-fail {
+  display: inline-flex;
+  min-width: 48px;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+/* 成功状态色。 */
+.status-ok {
+  color: var(--status-ok-text);
+  background: var(--status-ok-bg);
+}
+
+/* 失败状态色。 */
+.status-fail {
+  color: var(--status-fail-text);
+  background: var(--status-fail-bg);
+}
+
+/* 错误摘要限制单元格宽度，避免长上游错误挤压整张表。 */
+.error-cell {
+  max-width: 260px;
+  overflow: hidden;
+  color: var(--page-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 日志行可点击展开详情。 */
+.log-row {
+  cursor: pointer;
+}
+
+/* 日志行悬停时轻微高亮，提示可交互。 */
+.log-row:hover {
+  background: color-mix(in srgb, var(--primary-bg) 8%, transparent);
+}
+
+/* 展开详情行使用弱背景，避免像另一条请求。 */
+.log-detail-row td {
+  background: color-mix(in srgb, var(--panel-bg) 72%, var(--primary-bg) 8%);
+}
+
+/* 请求详情只展示排障元数据，不包含 prompt 或响应正文。 */
+.log-detail {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 8px 12px;
+  color: var(--page-muted);
+}
+
+/* 详情值允许换行，保留完整错误摘要。 */
+.log-detail strong {
+  min-width: 0;
+  color: var(--page-title);
+  overflow-wrap: anywhere;
+}
+
+/* 配置表单使用响应式网格。 */
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+}
+
+/* 配置页承接完整运行状态，把左侧隐藏掉的技术细节集中展示。 */
+.runtime-detail-panel {
+  display: grid;
+  gap: 14px;
+  margin: 18px 18px 0;
+  padding: 15px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--panel-bg) 88%, var(--primary-bg) 4%);
+}
+
+/* 运行状态标题和说明保持紧凑，避免挤压配置表单。 */
+.runtime-detail-head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+/* 上游同步操作靠右放置，和只读状态说明保持层级区分。 */
+.runtime-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* 配置页内标题使用面板级字号，不做英雄化处理。 */
+.runtime-detail-head h3 {
+  margin: 0;
+  color: var(--page-title);
+  font-size: 17px;
+}
+
+/* 状态说明继续使用弱文本色，降低阅读负担。 */
+.runtime-detail-head p {
+  margin: 0;
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+/* 明细项用响应式网格展示登录、速度、用量和 CLI 版本。 */
+.runtime-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* 明细标签是只读状态，不使用输入框样式以免让用户误以为可编辑。 */
+.runtime-detail-grid span {
+  min-width: 0;
+  padding: 10px 11px;
+  overflow: hidden;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  color: var(--page-title);
+  background: var(--input-bg);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 配置字段标签和控件纵向排列。 */
+.config-grid label {
+  display: grid;
+  gap: 8px;
+}
+
+/* 字段内的小按钮用于 API key 清除等局部动作。 */
+.inline-field-button {
+  justify-self: start;
+}
+
+/* 开关行跨列显示，避免和文本输入混淆。 */
+.toggle-line {
+  grid-column: 1 / -1;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* 复选框保持原生尺寸。 */
+.toggle-line input {
+  width: auto;
+}
+
+/* 保存区域在配置面板底部。 */
+.save-row {
+  margin-top: auto;
+  padding: 14px 18px;
+  border-top: 1px solid var(--panel-divider);
+}
+
+/* 模型配置按目录逐行展示，桌面端保持四列便于快速扫描。 */
+.model-config-list {
+  display: grid;
+  gap: 0;
+  padding: 18px;
+}
+
+.model-config-header,
+.model-config-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) minmax(180px, 1fr) minmax(130px, 0.6fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.model-config-header {
+  padding: 0 14px 10px;
+  color: var(--page-muted);
+  font-size: 12px;
+}
+
+.model-config-row {
+  min-height: 76px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--panel-divider);
+}
+
+.model-config-row label {
+  min-width: 0;
+}
+
+.model-config-name {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.model-config-name strong,
+.model-config-name small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.model-config-name small {
+  color: var(--page-muted);
+}
+
+.model-unavailable {
+  width: fit-content;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: var(--status-fail-text);
+  background: var(--status-fail-bg);
+  font-size: 11px;
+}
+
+.model-fast-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--page-title);
+  white-space: nowrap;
+}
+
+.model-fast-toggle input {
+  width: auto;
+}
+
+.mobile-field-label {
+  display: none;
+}
+
+/* 额度状态页复用控制台的高密度卡片风格，便于快速扫剩余额度。 */
+.provider-usage-page {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  overflow: auto;
+}
+
+.provider-usage-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.provider-usage-summary > div,
+.provider-limit-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--chat-bg);
+}
+
+.provider-usage-summary span,
+.provider-limit-window span,
+.provider-limit-window small {
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+.provider-usage-summary strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--page-title);
+  font-size: 22px;
+}
+
+.provider-limit-card {
+  display: grid;
+  gap: 14px;
+}
+
+.provider-limit-card-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.provider-limit-card-head h3 {
+  margin: 0;
+  color: var(--page-title);
+  font-size: 17px;
+}
+
+.provider-limit-windows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.provider-limit-window {
+  display: grid;
+  gap: 8px;
+}
+
+.provider-limit-window-head {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.provider-limit-window-head strong {
+  color: var(--page-title);
+  font-size: 24px;
+}
+
+.provider-limit-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--pill-bg);
+}
+
+.provider-limit-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary-bg);
+}
+
+.provider-additional-limits {
+  display: grid;
+  gap: 14px;
+}
+
+/* 窄屏下侧栏改为顶部，保证移动设备可用。 */
+@media (max-width: 820px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    padding: 16px;
+  }
+
+  .nav-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav-tabs button {
+    justify-content: center;
+  }
+
+  .workspace {
+    padding: 14px;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .metric-grid,
+  .dashboard-grid,
+  .usage-metrics,
+  .usage-main-grid,
+  .usage-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .usage-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .usage-range-note {
+    margin-left: 0;
+  }
+
+  .timeline-chart {
+    height: 260px;
+    overflow-x: auto;
+  }
+
+  .timeline-plot,
+  .timeline-axis {
+    grid-auto-columns: minmax(34px, 1fr);
+  }
+
+  .metric-card {
+    min-height: 78px;
+  }
+
+  .trend-chart {
+    height: 140px;
+  }
+
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .model-config-header {
+    display: none;
+  }
+
+  .model-config-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px 0;
+  }
+
+  .mobile-field-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--page-muted);
+    font-size: 12px;
+  }
+
+  .runtime-detail-head {
+    flex-direction: column;
+  }
+
+  .runtime-detail-actions {
+    justify-content: flex-start;
+  }
+
+  .runtime-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .provider-usage-summary,
+  .provider-limit-windows {
+    grid-template-columns: 1fr;
+  }
+
+  .log-controls {
+    grid-template-columns: 1fr;
+  }
+}
+.upstream-account-list {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+
+.upstream-account-card {
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 18px;
+  background: var(--message-bg);
+}
+
+.upstream-account-head,
+.upstream-account-actions,
+.upstream-account-metrics {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.upstream-account-head {
+  justify-content: space-between;
+}
+
+.upstream-account-head h3,
+.upstream-account-head p {
+  margin: 0;
+}
+
+.upstream-account-metrics {
+  margin: 16px 0;
+}
+
+.upstream-account-metrics span {
+  min-width: 150px;
+  color: var(--page-muted);
+}
+
+.upstream-account-metrics > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.upstream-account-metrics .metric-label {
+  min-width: 0;
+}
+
+.upstream-account-metrics strong {
+  color: var(--page-text);
+}
+
+.upstream-quota-visual {
+  display: grid;
+  flex: 1 1 240px;
+  gap: 8px;
+  min-width: 240px;
+}
+
+.upstream-quota-visual-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+.upstream-quota-visual-head strong {
+  color: var(--page-text);
+}
+
+.upstream-quota-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--pill-bg);
+}
+
+.upstream-quota-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary-bg);
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.upstream-quota-track.warning span {
+  background: #f59e0b;
+}
+
+.upstream-quota-track.critical span {
+  background: var(--danger-text);
+}
+
+.upstream-account-actions {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+.upstream-account-footer {
+  display: flex;
+  align-items: end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* 调度策略卡把运行时账户选择和普通 YAML 表单明确分开。 */
+.dispatch-policy-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 18px 18px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--message-bg);
+}
+
+.dispatch-policy-card > div {
+  display: grid;
+  gap: 4px;
+}
+
+.dispatch-policy-card span,
+.dispatch-policy-card small {
+  color: var(--page-muted);
+}
+
+.dispatch-policy-card strong {
+  font-size: 17px;
+}
+
+.dispatch-modal {
+  width: min(620px, calc(100vw - 32px));
+}
+
+.dispatch-mode-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dispatch-mode-options > label,
+.dispatch-account-list > label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.dispatch-mode-options > label.selected {
+  border-color: var(--primary-bg);
+  background: color-mix(in srgb, var(--primary-bg) 10%, transparent);
+}
+
+.dispatch-mode-options input,
+.dispatch-account-list input {
+  width: auto;
+  margin-top: 3px;
+}
+
+.dispatch-mode-options span,
+.dispatch-account-list span {
+  display: grid;
+  gap: 4px;
+}
+
+.dispatch-mode-options small,
+.dispatch-account-list small {
+  color: var(--page-muted);
+}
+
+.dispatch-account-list {
+  display: grid;
+  gap: 10px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+/* 并发负载页用统一刻度横向条形图展示所有账户。 */
+.account-load-page {
+  display: grid;
+  gap: 22px;
+  padding: 20px;
+  overflow: auto;
+}
+
+.account-load-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.account-load-summary > div {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--message-bg);
+}
+
+.account-load-summary span {
+  color: var(--page-muted);
+  font-size: 13px;
+}
+
+.account-load-summary strong {
+  font-size: 22px;
+}
+
+.account-load-chart {
+  display: grid;
+  gap: 12px;
+}
+
+.account-load-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(240px, 2fr) 120px;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--message-bg);
+}
+
+.account-load-row.disabled {
+  opacity: 0.58;
+}
+
+.account-load-label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.account-load-label strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-load-label small {
+  color: var(--page-muted);
+}
+
+.account-load-label .account-load-quota {
+  margin-top: 4px;
+  color: var(--page-text);
+}
+
+.account-load-label .account-load-reset {
+  font-size: 12px;
+}
+
+.account-load-scale,
+.account-load-capacity,
+.account-load-track {
+  height: 16px;
+}
+
+.account-load-scale {
+  width: 100%;
+}
+
+.account-load-capacity {
+  transition: width 180ms ease;
+}
+
+.account-load-track {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--pill-bg);
+}
+
+.account-load-track span {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary-bg), color-mix(in srgb, var(--primary-bg) 66%, #62d9ff));
+  transition: width 180ms ease;
+}
+
+.account-load-value {
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .dispatch-policy-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dispatch-mode-options,
+  .account-load-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .account-load-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .account-load-value {
+    text-align: left;
+  }
+
+  .upstream-account-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .upstream-account-actions {
+    justify-content: flex-start;
+  }
+}
+
+.danger-button {
+  border: 1px solid var(--danger-text);
+  color: var(--danger-text);
+  background: var(--danger-bg);
+}
+
+.app-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(2, 7, 16, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.app-dialog {
+  width: min(520px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  background: var(--panel-bg);
+  color: var(--page-text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+}
+
+.app-dialog-head,
+.app-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.app-dialog-head {
+  border-bottom: 1px solid var(--panel-divider);
+}
+
+/* 弹窗关闭按钮必须跟随标题栏布局，不能继承聊天消息的绝对定位。 */
+.app-dialog-head .icon-button {
+  position: static;
+  flex: 0 0 auto;
+}
+
+.app-dialog-head h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+}
+
+.app-dialog-eyebrow {
+  margin: 0;
+  color: var(--page-muted);
+  font-size: 12px;
+}
+
+.app-dialog-body {
+  display: grid;
+  gap: 16px;
+  padding: 22px 20px;
+}
+
+.app-dialog-field {
+  display: grid;
+  gap: 8px;
+}
+
+.app-dialog-field > span {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.app-dialog-field input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--input-border);
+  border-radius: 11px;
+  padding: 11px 12px;
+  background: var(--input-bg);
+  color: var(--input-text);
+  font: inherit;
+  outline: none;
+}
+
+.app-dialog-field input:focus {
+  border-color: var(--primary-bg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-bg) 22%, transparent);
+}
+
+.app-dialog-field small,
+.account-concurrency-options small {
+  color: var(--page-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.app-dialog-field.compact {
+  padding: 2px 4px 0 34px;
+}
+
+.account-concurrency-options {
+  display: grid;
+  gap: 10px;
+}
+
+.account-concurrency-options > label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid var(--secondary-border);
+  border-radius: 12px;
+  background: var(--secondary-bg);
+  cursor: pointer;
+}
+
+.account-concurrency-options > label.selected {
+  border-color: var(--primary-bg);
+  background: color-mix(in srgb, var(--primary-bg) 10%, var(--secondary-bg));
+}
+
+.account-concurrency-options > label input {
+  margin-top: 3px;
+  accent-color: var(--primary-bg);
+}
+
+.account-concurrency-options > label span {
+  display: grid;
+  gap: 3px;
+}
+
+.app-dialog-error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--error-bg);
+  color: var(--error-text);
+  font-size: 13px;
+}
+
+.app-dialog-message {
+  margin: 0;
+  color: var(--page-text);
+  line-height: 1.65;
+}
+
+.app-dialog-actions {
+  justify-content: flex-end;
+  border-top: 1px solid var(--panel-divider);
+  background: color-mix(in srgb, var(--panel-bg) 88%, var(--page-bg));
+}
+
+@media (max-width: 640px) {
+  .app-dialog-backdrop {
+    align-items: end;
+    padding: 12px;
+  }
+
+  .app-dialog {
+    border-radius: 16px;
+  }
+
+  .upstream-account-metrics span {
+    min-width: calc(50% - 12px);
+  }
+}

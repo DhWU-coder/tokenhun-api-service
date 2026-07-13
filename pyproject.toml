@@ -1,0 +1,36 @@
+[project]
+# 包名用于本地安装和脚本入口。
+name = "tokenhub-api-service"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.137.1",
+  "uvicorn>=0.49.0",
+  "httpx>=0.28.1",
+  "pyyaml>=6.0.3",
+]
+
+[project.optional-dependencies]
+# 测试依赖单独放在 dev extra。
+dev = [
+  "pytest>=9.1.0",
+  "pytest-asyncio>=1.4.0",
+]
+
+[project.scripts]
+# 安装后可以直接启动本地服务。
+tokenhub-api-service = "tokenhub_api_service.app:main"
+# 统一的后台启动、停止、重启和状态命令。
+tokenhub = "tokenhub_api_service.cli:main"
+
+[tool.setuptools]
+# 显式限定 Python 包，避免把 frontend 识别成命名空间包。
+packages = ["tokenhub_api_service"]
+
+[tool.setuptools.package-data]
+# 发布包携带已经构建的本地控制台静态资源。
+tokenhub_api_service = ["static/ui/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "strict"
