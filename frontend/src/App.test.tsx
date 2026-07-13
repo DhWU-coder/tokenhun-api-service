@@ -219,6 +219,54 @@ test("模型下拉支持点击选择", async () => {
 });
 
 
+test("默认模型重新打开下拉时展示全部模型", async () => {
+  installChatFetch();
+  render(<App />);
+
+  fireEvent.click(await screen.findByRole("button", { name: "聊天" }));
+  const modelInput = await screen.findByRole("combobox", { name: "选择模型" });
+  await waitFor(() => expect(modelInput).toHaveValue("gpt-5.5"));
+  fireEvent.focus(modelInput);
+
+  expect(await screen.findByRole("option", { name: "gpt-5.5" })).toBeInTheDocument();
+  expect(screen.getByRole("option", { name: "claude-sonnet-4" })).toBeInTheDocument();
+});
+
+
+test("直接点击选择模型后重新打开仍展示全部模型", async () => {
+  installChatFetch();
+  render(<App />);
+
+  fireEvent.click(await screen.findByRole("button", { name: "聊天" }));
+  const modelInput = await screen.findByRole("combobox", { name: "选择模型" });
+  await waitFor(() => expect(modelInput).toHaveValue("gpt-5.5"));
+  fireEvent.focus(modelInput);
+  fireEvent.click(await screen.findByRole("option", { name: "claude-sonnet-4" }));
+  fireEvent.mouseDown(document.body);
+  fireEvent.focus(modelInput);
+
+  expect(await screen.findByRole("option", { name: "gpt-5.5" })).toBeInTheDocument();
+  expect(screen.getByRole("option", { name: "claude-sonnet-4" })).toBeInTheDocument();
+});
+
+
+test("手动输入模型后关闭重开仍保留输入过滤", async () => {
+  installChatFetch();
+  render(<App />);
+
+  fireEvent.click(await screen.findByRole("button", { name: "聊天" }));
+  const modelInput = await screen.findByRole("combobox", { name: "选择模型" });
+  await waitFor(() => expect(modelInput).toHaveValue("gpt-5.5"));
+  fireEvent.change(modelInput, { target: { value: "son" } });
+  fireEvent.mouseDown(document.body);
+  fireEvent.focus(modelInput);
+
+  expect(modelInput).toHaveValue("son");
+  expect(await screen.findByRole("option", { name: "claude-sonnet-4" })).toBeInTheDocument();
+  expect(screen.queryByRole("option", { name: "gpt-5.5" })).not.toBeInTheDocument();
+});
+
+
 test("后续聊天请求携带完整对话历史", async () => {
   const bodies: Array<Record<string, unknown>> = [];
   installChatFetch(bodies);
@@ -256,6 +304,43 @@ test("自由输入的无效模型不能发送", async () => {
 
   expect(screen.getByRole("button", { name: "发送" })).toBeDisabled();
   expect(bodies).toHaveLength(0);
+});
+
+
+test("新建消息清空聊天和未发送输入但保留模型", async () => {
+  installChatFetch();
+  render(<App />);
+
+  fireEvent.click(await screen.findByRole("button", { name: "聊天" }));
+  const modelInput = await screen.findByRole("combobox", { name: "选择模型" });
+  await waitFor(() => expect(modelInput).toHaveValue("gpt-5.5"));
+  const messageInput = screen.getByPlaceholderText("输入消息");
+  fireEvent.change(messageInput, { target: { value: "第一条消息" } });
+  fireEvent.click(screen.getByRole("button", { name: "发送" }));
+  await screen.findByText("你好，我收到了");
+  fireEvent.change(messageInput, { target: { value: "尚未发送的内容" } });
+  fireEvent.click(screen.getByRole("button", { name: "新建消息" }));
+
+  expect(screen.queryByText("第一条消息")).not.toBeInTheDocument();
+  expect(screen.queryByText("你好，我收到了")).not.toBeInTheDocument();
+  expect(messageInput).toHaveValue("");
+  expect(modelInput).toHaveValue("gpt-5.5");
+  expect(await screen.findByText("开始一次测试对话")).toBeInTheDocument();
+});
+
+
+test("流式生成期间禁用新建消息", async () => {
+  installChatFetch();
+  render(<App />);
+
+  fireEvent.click(await screen.findByRole("button", { name: "聊天" }));
+  const modelInput = await screen.findByRole("combobox", { name: "选择模型" });
+  await waitFor(() => expect(modelInput).toHaveValue("gpt-5.5"));
+  vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => undefined)));
+  fireEvent.change(screen.getByPlaceholderText("输入消息"), { target: { value: "持续生成" } });
+  fireEvent.click(screen.getByRole("button", { name: "发送" }));
+
+  expect(await screen.findByRole("button", { name: "新建消息" })).toBeDisabled();
 });
 
 

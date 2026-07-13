@@ -1272,12 +1272,24 @@ textarea {
 
 /* 模型选项保持左对齐，并为键盘高亮提供清晰反馈。 */
 .model-combobox-list button {
+  display: flex;
   justify-content: flex-start;
   width: 100%;
   min-height: 38px;
+  border: 0;
+  border-radius: 0;
   padding: 8px 10px;
   color: var(--input-text);
   background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* 相邻模型之间仅保留一条弱分隔线，避免每项形成独立粗框。 */
+.model-combobox-list button + button {
+  border-top: 1px solid var(--panel-divider);
 }
 
 .model-combobox-list button:hover,

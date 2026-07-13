@@ -457,6 +457,13 @@ export function App() {
     setManualModelId("");
   });
 
+  const startNewChat = () => {
+    if (chatSending) return;
+    setChatMessages([]);
+    setChatInput("");
+    setError("");
+  };
+
   const sendChat = async () => {
     const text = chatInput.trim();
     if (!text || !chatModel || chatSending) return;
@@ -624,7 +631,10 @@ export function App() {
 
         {activeTab === "chat" ? (
           <section className="chat-layout">
-            <div className="toolbar"><div><h2>聊天</h2><p>通过 OpenAI Chat Completions 流式验证上游。</p></div></div>
+            <div className="toolbar">
+              <div><h2>聊天</h2><p>通过 OpenAI Chat Completions 流式验证上游。</p></div>
+              <button className="secondary-button" disabled={chatSending} onClick={startNewChat}><Plus size={16} />新建消息</button>
+            </div>
             <div className="chat-stream" ref={chatStreamRef}>
               {chatMessages.length ? chatMessages.map((message) => (
                 <article className={"message " + message.role} key={message.id}>

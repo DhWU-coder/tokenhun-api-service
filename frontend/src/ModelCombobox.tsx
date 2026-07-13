@@ -19,19 +19,21 @@ export function ModelCombobox({
 }: ModelComboboxProps) {
   const [query, setQuery] = useState(value);
   const [open, setOpen] = useState(false);
+  const [hasUserTyped, setHasUserTyped] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const listboxId = useId();
 
   const filteredOptions = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
+    // 只有用户实际输入过模型时才按输入过滤，默认值和直接选择不缩小列表。
+    const normalizedQuery = hasUserTyped ? query.trim().toLowerCase() : "";
     return options.filter((option) => option.toLowerCase().includes(normalizedQuery));
-  }, [options, query]);
+  }, [hasUserTyped, options, query]);
 
   useEffect(() => {
     // 外部默认模型变化时同步显示值，用户正在查询时保留当前输入。
-    if (!open) setQuery(value);
-  }, [open, value]);
+    if (!open && !hasUserTyped) setQuery(value);
+  }, [hasUserTyped, open, value]);
 
   useEffect(() => {
     const closeOnOutsidePointer = (event: MouseEvent) => {
@@ -63,6 +65,7 @@ export function ModelCombobox({
         onChange={(event) => {
           const nextQuery = event.target.value;
           const exactOption = options.find((option) => option.toLowerCase() === nextQuery.toLowerCase());
+          setHasUserTyped(true);
           setQuery(nextQuery);
           setOpen(true);
           setHighlightedIndex(0);
