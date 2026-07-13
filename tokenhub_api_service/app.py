@@ -550,6 +550,27 @@ def create_app(
         catalog.set_global_enabled_many([str(item) for item in model_ids], enabled)
         return {"models": catalog.snapshot()}
 
+    @app.patch("/admin/model-sources")
+    async def update_model_source_by_body(request: Request) -> dict[str, Any]:
+        """通过请求体更新来源状态，完整支持含斜杠的模型 ID。"""
+        payload = await request.json()
+        model_id = payload.get("model_id")
+        upstream_id = payload.get("upstream_id")
+        enabled = payload.get("enabled")
+        if (
+            not isinstance(model_id, str)
+            or not model_id
+            or not isinstance(upstream_id, str)
+            or not upstream_id
+            or not isinstance(enabled, bool)
+        ):
+            raise HTTPException(status_code=422, detail="invalid model source update")
+        try:
+            catalog.set_source_enabled(model_id, upstream_id, enabled)
+        except KeyError as error:
+            raise HTTPException(status_code=404, detail="model source not found") from error
+        return {"models": catalog.snapshot()}
+
     @app.patch("/admin/models/{model_id}/sources/{upstream_id}")
     async def update_model_source(model_id: str, upstream_id: str, request: Request) -> dict[str, Any]:
         """更新模型在单个上游上的启停状态。"""

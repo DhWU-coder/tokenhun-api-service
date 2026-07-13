@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from "vitest";
 
-import { revealUpstreamKey, updateModelsBatch } from "./api";
+import { revealUpstreamKey, updateModel, updateModelSource, updateModelsBatch } from "./api";
 
 
 afterEach(() => {
@@ -31,6 +31,42 @@ test("批量模型接口只提交选中的模型", async () => {
     expect.objectContaining({
       method: "POST",
       body: JSON.stringify({ model_ids: ["a", "c"], enabled: false })
+    })
+  );
+});
+
+
+test("含斜杠模型ID的全局开关通过请求体提交", async () => {
+  const fetchMock = vi.fn(async () => new Response(JSON.stringify({ models: [] })));
+  vi.stubGlobal("fetch", fetchMock);
+
+  await updateModel("vendor/model-name", false);
+
+  expect(fetchMock).toHaveBeenCalledWith(
+    "/admin/models/batch",
+    expect.objectContaining({
+      method: "POST",
+      body: JSON.stringify({ model_ids: ["vendor/model-name"], enabled: false })
+    })
+  );
+});
+
+
+test("含斜杠模型ID的来源开关通过请求体提交", async () => {
+  const fetchMock = vi.fn(async () => new Response(JSON.stringify({ models: [] })));
+  vi.stubGlobal("fetch", fetchMock);
+
+  await updateModelSource("vendor/model-name", "upstream-1", false);
+
+  expect(fetchMock).toHaveBeenCalledWith(
+    "/admin/model-sources",
+    expect.objectContaining({
+      method: "PATCH",
+      body: JSON.stringify({
+        model_id: "vendor/model-name",
+        upstream_id: "upstream-1",
+        enabled: false
+      })
     })
   );
 });

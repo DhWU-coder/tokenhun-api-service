@@ -95,6 +95,38 @@ async def test_admin_支持筛选结果的批量启停(tmp_path: Path) -> None:
 
 
 @pytest.mark.asyncio
+async def test_admin_支持含斜杠模型_id_的全局与来源启停(tmp_path: Path) -> None:
+    """模型 ID 必须通过请求体完整传递，不能依赖单段 URL 路径。"""
+    app = create_app(project_root=tmp_path)
+    upstream = app.state.upstream_store.create(
+        alias="线路",
+        base_url="https://one.example",
+        api_key="one",
+    )
+    model_id = "vendor/model-name"
+    app.state.model_catalog.replace_discovered(upstream.id, [model_id])
+    transport = httpx.ASGITransport(app=app, client=("127.0.0.1", 1000))
+
+    async with httpx.AsyncClient(transport=transport, base_url="http://service") as client:
+        source_disabled = await client.patch(
+            "/admin/model-sources",
+            json={"model_id": model_id, "upstream_id": upstream.id, "enabled": False},
+        )
+        globally_disabled = await client.post(
+            "/admin/models/batch",
+            json={"model_ids": [model_id], "enabled": False},
+        )
+        models = await client.get("/admin/models")
+
+    assert source_disabled.status_code == 200
+    assert globally_disabled.status_code == 200
+    model = models.json()["models"][0]
+    assert model["id"] == model_id
+    assert model["enabled"] is False
+    assert model["sources"][0]["enabled"] is False
+
+
+@pytest.mark.asyncio
 async def test_admin_配置页可更新访问_key_和默认模型(tmp_path: Path) -> None:
     """参考项目配置页的核心字段应支持热更新。"""
     app = create_app(project_root=tmp_path)

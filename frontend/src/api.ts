@@ -120,15 +120,7 @@ export async function createManualModel(modelId: string, upstreamIds: string[]):
 
 
 export async function updateModel(id: string, enabled: boolean): Promise<ModelItem[]> {
-  const result = await requestJson<{ models: ModelItem[] }>(
-    "/admin/models/" + encodeURIComponent(id),
-    {
-      method: "PATCH",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ enabled })
-    }
-  );
-  return result.models;
+  return updateModelsBatch([id], enabled);
 }
 
 
@@ -138,11 +130,11 @@ export async function updateModelSource(
   enabled: boolean
 ): Promise<ModelItem[]> {
   const result = await requestJson<{ models: ModelItem[] }>(
-    "/admin/models/" + encodeURIComponent(modelId) + "/sources/" + encodeURIComponent(upstreamId),
+    "/admin/model-sources",
     {
       method: "PATCH",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ enabled })
+      body: JSON.stringify({ model_id: modelId, upstream_id: upstreamId, enabled })
     }
   );
   return result.models;
